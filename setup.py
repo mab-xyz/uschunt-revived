@@ -4,11 +4,11 @@ with open("README.md", "r", encoding="utf-8") as f:
     long_description = f.read()
 
 setup(
-    name="slither-analyzer",
-    description="Slither is a Solidity and Vyper static analysis framework written in Python 3.",
-    url="https://github.com/crytic/slither",
-    author="Trail of Bits",
-    version="0.11.3",
+    name="uschunter",
+    description="Fork of Slither with USCHunter features",
+    url="",
+    author="",
+    version="0.0.1",
     packages=find_packages(),
     python_requires=">=3.8",
     install_requires=[

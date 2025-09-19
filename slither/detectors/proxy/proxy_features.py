@@ -442,9 +442,6 @@ class ProxyFeatureExtraction:
                 # print(f"getter.full_name = {getter.full_name}")
 
                 for call in self.contract.all_library_calls:
-                    print(str(call))
-
-                for call in self.contract.all_library_calls:
                     # print(f"library call: {c.name}.{f.name}")
                     if call.function and isinstance(call.function, Function):
                         function_name = call.function.canonical_name

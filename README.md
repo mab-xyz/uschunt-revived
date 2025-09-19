@@ -1,3 +1,20 @@
+# USCHunt
+
+
+USCHunt is a tool for detecting, characterizing and classifying upgradeable smart contracts (USCs) for Ethereum-based blockchains. It is an augmented version of Slither, with a completely overhauled upgradeable proxy detection mechanism (found in the `Contract` class) as well as an all-new Slither detector. 
+
+This repository is implements USCHunt features in the atest version of Slither 0.11.3.
+The original repository can be found here: https://github.com/USCHunt-Anon/USCHunt
+The [paper submission to USENIX '23](https://sec23fall.usenix.hotcrp.com/doc/sec23fall-paper415.pdf).
+
+## New Features
+
+* Overhauled `Contract.is_upgradeable_proxy` method drastically reduces false positives by not only searching for `delegatecall` in the fallback function, but also extracting the target address variable and performing dataflow analysis (across multiple contracts when necessary) to locate the function that sets the implementation address.
+* New `proxy-patterns` detector class performs rigorous classification of proxy patterns according to the thorough taxonomy presented in the paper, using a custom `ProxyFeatureExtraction` wrapper class for Contract objects in Slither.
+* A handmade collection of unique upgradeable proxies for testing, found in the `/tests/proxies/` directory.
+
+
+
 # [Slither, the smart contract static analyzer](https://crytic.github.io/slither/slither.html)
 
 <img src="https://raw.githubusercontent.com/crytic/slither/master/logo.png" alt="Slither Static Analysis Framework Logo" width="500" />
